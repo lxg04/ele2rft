@@ -1,0 +1,33 @@
+&run_setup
+  lattice = match0_with_watch_wake.lte
+  expand_for = pre_injector.sdds
+  use_beamline = match_0_line_with_watch
+  always_change_p0 = 1
+  output = run_wake.out
+  centroid = run_wake.cen
+  sigma = run_wake.sig
+  final = run_wake.fin
+  parameters = run_wake.param
+&end
+
+&twiss_output
+  filename = run_wake.twi
+  output_at_each_step = 1
+  matched = 0
+  beta_x = 6.430997
+  alpha_x = -1.504285
+  beta_y = 6.486137
+  alpha_y = -1.526547
+&end
+
+&run_control
+  n_steps = 1
+  reset_rf_for_each_step = 1
+&end
+
+&sdds_beam
+  input = pre_injector.sdds
+  input_type = "elegant"
+&end
+
+&track &end
